@@ -8,9 +8,8 @@ struct CalendarViewer {
     
     private static let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
-        formatter.dateStyle = .long
-        formatter.timeStyle = .none
-        formatter.locale = Locale.current
+        formatter.locale = Locale(identifier: "ru_RU")
+        formatter.dateFormat = "E, d MMMM"
         return formatter
     }()
     
@@ -58,6 +57,13 @@ struct CalendarViewer {
             let startOfDay = calendar.startOfDay(for: currentDate)
             let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay)!
             
+            // Skip weekends (Saturday = 7, Sunday = 1)
+            let dayOfWeek = calendar.component(.weekday, from: currentDate)
+            if dayOfWeek == 1 || dayOfWeek == 7 {
+                currentDate = endOfDay
+                continue
+            }
+            
             // Get events for the current day
             let predicate = eventStore.predicateForEvents(withStart: startOfDay, end: endOfDay, calendars: calendars)
             let dayEvents = eventStore.events(matching: predicate)
@@ -85,5 +91,6 @@ struct CalendarViewer {
         if !hasEvents {
             print("\nNo events found in the selected period.")
         }
+        print()
     }
 }

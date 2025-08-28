@@ -74,13 +74,13 @@ struct CalendarViewer {
             print("\n\(dateFormatter.string(from: startOfDay))")
             
             if dayEvents.isEmpty {
-                print("  No events")
+                print("  All day free")
             } else {
                 hasEvents = true
                 for event in dayEvents {
                     let startTime = timeFormatter.string(from: event.startDate)
                     let endTime = timeFormatter.string(from: event.endDate)
-                    print("  \(startTime) - \(endTime)")
+                    print("  \(startTime) - \(endTime) Busy")
                 }
             }
             
